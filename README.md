@@ -34,5 +34,17 @@ Correct answers increase the score; the game ends when all questions are answere
 - **UI**: TextMeshPro, uGUI (Canvas Scaler + Layout Groups)
 - **Assets**: Minimal – sprites for button states, background, timer fill
 
+## LICENSE Music
+
+- ZHRØ - 688767__zhr__sad-piano-music.wav
+You are allowed to: Share/edit/remix/use/integrate this song in any project as long as the appropriate credits are given or if the project remains private. Failing to comply will result in your project, any type, being taken down. For questions feel free to send me. Website: https://freesound.org/people/ZHR%C3%98/sounds/688767/
+- Producing_RayLite - 700641__producing_raylite__incorrect-buzzer website: https://freesound.org/people/Producing_RayLite/sounds/700641/
+  No Known License
+- bwg2020 - 456162__bwg2020__correct-2
+  No Known License
+
+  Nick_Simon-Adams - 647614__nick_simon-adams__piano-background-5
+  Free to use - Website: https://freesound.org/people/Nick_Simon-Adams/sounds/647614/
+
 No external packages are required beyond Unity's built-in features and TextMeshPro (imported via Package Manager).
 

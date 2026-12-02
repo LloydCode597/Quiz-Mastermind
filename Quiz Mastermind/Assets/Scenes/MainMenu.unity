@@ -614,8 +614,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Quiz-Legend
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5dd45dc0fa4ba014e849035be75a418f, type: 2}
-  m_sharedMaterial: {fileID: -5533790291591494735, guid: 5dd45dc0fa4ba014e849035be75a418f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 92b35c6ec1699f844ad5249023c89426, type: 2}
+  m_sharedMaterial: {fileID: -3128005042567454248, guid: 92b35c6ec1699f844ad5249023c89426, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -645,7 +645,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535

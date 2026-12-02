@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ab4850b3307e50444807ab85fe2697db
+guid: 652a2d3c2ece6384cafba539f717c6da
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - DRAGON HUNTER
+  - Oxanium
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

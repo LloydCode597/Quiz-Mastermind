@@ -39,10 +39,14 @@ public class Quiz : MonoBehaviour
         progressBar.maxValue = questions.Count;
         progressBar.value = 0;
         progressBarFill.enabled = false;
-        AudioManager.Instance.PlayQuizMusic();
         // PickRandomQuestion() removed — the first LateUpdate cycle already
         // triggers GetNextQuestion() naturally via Timer's own startup tick,
         // so calling it here was picking (and discarding) an extra question.
+    }
+
+    void Start()
+    {
+        AudioManager.Instance.PlayQuizMusic();
     }
 
     void PickRandomQuestion()

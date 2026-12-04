@@ -15,7 +15,7 @@ MonoBehaviour:
   question: Who painted the Mona Lisa?
   answers:
   - Vincent van Gogh
-  - Leonardo da Vinic
+  - Leonardo da Vinci
   - Pablo Picasso
   - Claude Monet
   correctAnswerIndex: 1

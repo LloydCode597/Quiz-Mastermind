@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+
 using UnityEngine;
 
 public class ScoreKeeper : MonoBehaviour
@@ -29,7 +30,15 @@ public class ScoreKeeper : MonoBehaviour
 
     public int CalculateScore()
     {
-        return Mathf.RoundToInt(correctAnswers / (float)questionsSeen * 100);
+        if (questionsSeen == 0)
+        {
+            return 0;
+        }
+
+        return Mathf.RoundToInt(
+            correctAnswers / (float)questionsSeen * 100
+        );
     }
 }
+
 

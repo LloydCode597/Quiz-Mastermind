@@ -12,6 +12,7 @@ public class Quiz : MonoBehaviour
     QuestionSO currentQuestion;
     [Header("Answers")]
     [SerializeField] GameObject[] answerButtons;
+    [SerializeField] Button skipButton;
     int correctAnswerIndex;
     bool hasAnsweredEarly = true;
 
@@ -32,17 +33,21 @@ public class Quiz : MonoBehaviour
     [SerializeField] Image progressBarFill;
     public bool isComplete;
 
+
     void Awake()
     {
         timer = FindFirstObjectByType<Timer>();
         scoreKeeper = FindFirstObjectByType<ScoreKeeper>();
+
         progressBar.maxValue = questions.Count;
         progressBar.value = 0;
         progressBarFill.enabled = false;
-        // PickRandomQuestion() removed — the first LateUpdate cycle already
-        // triggers GetNextQuestion() naturally via Timer's own startup tick,
-        // so calling it here was picking (and discarding) an extra question.
+
+        scoreText.text = "Score: 0%";
+
+        SetButtonState(false);
     }
+
 
     void Start()
     {
@@ -56,12 +61,21 @@ public class Quiz : MonoBehaviour
         questions.RemoveAt(index);
     }
 
+
     void LateUpdate()
     {
         timerImage.fillAmount = timer.fillFraction;
+
+        if (isComplete)
+        {
+            return;
+        }
+
         if (timer.loadNextQuestion)
         {
-            if (progressBar.value == progressBar.maxValue)
+            timer.loadNextQuestion = false;
+
+            if (progressBar.value >= progressBar.maxValue)
             {
                 isComplete = true;
                 return;
@@ -69,37 +83,90 @@ public class Quiz : MonoBehaviour
 
             hasAnsweredEarly = false;
             GetNextQuestion();
-            timer.loadNextQuestion = false;
         }
         else if (!hasAnsweredEarly && !timer.isAnsweringQuestion)
         {
-            hasAnsweredEarly = true;   // NEW — stops this branch from firing every frame
-            DisplayAnswer(-1);
-            SetButtonState(false);
-            progressBar.value++;       // NEW — count this question as resolved (timed out)
-            progressBarFill.enabled = true;
+            ResolveQuestion(-1, "Time's up!");
         }
     }
 
+
+
     public void OnAnswerSelected(int index)
     {
+        if (hasAnsweredEarly || !timer.isAnsweringQuestion)
+        {
+            return;
+        }
+
+        if (index < 0 || index >= answerButtons.Length)
+        {
+            return;
+        }
+
+        ResolveQuestion(index);
+    }
+
+    public void OnSkipQuestion()
+    {
+        if (hasAnsweredEarly || !timer.isAnsweringQuestion)
+        {
+            return;
+        }
+
+        ResolveQuestion(-1, "Question skipped!");
+    }
+
+
+    void ResolveQuestion(int index, string message = "")
+    {
+        if (hasAnsweredEarly || currentQuestion == null)
+        {
+            return;
+        }
+
         hasAnsweredEarly = true;
+
         AudioManager.Instance.PauseMusic();
+
         if (index == currentQuestion.GetCorrectAnswerIndex())
         {
             AudioManager.Instance.PlayCorrectSFX();
         }
-        else
+        else if (index >= 0)
         {
             AudioManager.Instance.PlayWrongSFX();
         }
+
         DisplayAnswer(index);
+
+        if (index == -1)
+        {
+            string correctAnswer = currentQuestion.GetAnswer(
+                currentQuestion.GetCorrectAnswerIndex()
+            );
+
+            questionText.text = message +
+                "\nThe correct answer was: " + correctAnswer;
+        }
+
         SetButtonState(false);
-        timer.CancelTimer();
-        progressBar.value++;   // NEW — count this question as resolved right when answered
+
+        if (timer.isAnsweringQuestion)
+        {
+            timer.CancelTimer();
+        }
+
+        scoreKeeper.IncrementQuestionsSeen();
+
+        progressBar.value++;
         progressBarFill.enabled = true;
-        scoreText.text = "Score: " + scoreKeeper.CalculateScore() + "%";
+
+        scoreText.text = "Score: " +
+            scoreKeeper.CalculateScore() + "%";
     }
+
+
     void DisplayAnswer(int index)
     {
         Image buttonImage;
@@ -115,7 +182,7 @@ public class Quiz : MonoBehaviour
         {
             correctAnswerIndex = currentQuestion.GetCorrectAnswerIndex();
             string correctAnswer = currentQuestion.GetAnswer(correctAnswerIndex);
-            questionText.text = "Sorry, the correct answer was;\n" + correctAnswer;
+            questionText.text = "Sorry, the correct answer was:\n" + correctAnswer;
             buttonImage = answerButtons[correctAnswerIndex].GetComponent<Image>();
             buttonImage.sprite = correctAnswerSprite;
         }
@@ -130,7 +197,7 @@ public class Quiz : MonoBehaviour
             SetDefaultButtonSprites();
             PickRandomQuestion();
             DisplayQuestion();
-            scoreKeeper.IncrementQuestionsSeen();
+            //scoreKeeper.IncrementQuestionsSeen();
             // progressBar.value++ removed — handled in OnAnswerSelected / LateUpdate now
         }
     }
@@ -153,7 +220,10 @@ public class Quiz : MonoBehaviour
             Button button = answerButtons[i].GetComponent<Button>();
             button.interactable = state;
         }
+
+        skipButton.interactable = state;
     }
+
 
     void SetDefaultButtonSprites()
     {

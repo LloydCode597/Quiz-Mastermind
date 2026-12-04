@@ -1418,6 +1418,7 @@ MonoBehaviour:
   - {fileID: 876854845}
   - {fileID: 1716219967}
   - {fileID: 449467820}
+  skipButton: {fileID: 1895007225}
   defaultAnswerSprite: {fileID: 21300000, guid: dacef352891bb8444952b3a8bab893fe, type: 3}
   correctAnswerSprite: {fileID: 21300000, guid: 3872f03ea47fcc6418da950af564f3b1, type: 3}
   timerImage: {fileID: 506592538}
@@ -2727,9 +2728,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 280138003}
-        m_TargetAssemblyTypeName: Timer, Assembly-CSharp
-        m_MethodName: CancelTimer
+      - m_Target: {fileID: 762461860}
+        m_TargetAssemblyTypeName: Quiz, Assembly-CSharp
+        m_MethodName: OnSkipQuestion
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -27,7 +27,7 @@ Once all questions have been completed, players receive their final score and ha
 
 ## 🎮 Play the Game
 
-[![Play on itch.io](https://img.shields.io/badge/Play%20on-itch.io-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white)](YOUR_ITCH_IO_GAME_URL)
+[![Play on itch.io](https://img.shields.io/badge/Play%20on-itch.io-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white)](https://madallen.itch.io/quiz-master)
 
 ## 🕹️ How to Play
 
